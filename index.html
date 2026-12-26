@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111731">
+  <title>Christmas at McGills | Captain Clue and the Ideas</title>
+  <meta name="description" content="The NRHS Christmas dance, a ’77 Saab, and one very wrong turn. A 36-second holiday cartoon starring Captain Clue and the Ideas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Captain Clue and the Ideas: Christmas at McGills">
+  <meta property="og:description" content="December 1983. Four bandmates, one Saab, and a Christmas gig in the woods.">
+  <meta property="og:image" content="https://rmauceri.github.io/captain-clue/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tim, Jim, Rich and Rob playing in the snow beside the Saab at McGills.">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh;
+      display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 1.5rem .9rem;
+      background: radial-gradient(ellipse at 50% 35%, #393257, #111731 75%);
+      color: #fff1c9; font-family: system-ui, sans-serif; text-align: center;
+    }
+    main { width: min(100%, 52rem, 92svh); min-width: 0; }
+    header { display: flex; align-items: center; justify-content: center; gap: .8em; }
+    header::before, header::after { content: ""; height: 1px; flex: 1; background: #ffcd4788; }
+    header, footer { font-size: clamp(.69rem, 2.2vw, .83rem); font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    header { color: #ffcd47; }
+    h1 { font: bold clamp(1.75rem, 6vw, 3rem)/1.1 Georgia, serif; margin: .29em 0 .45em; text-shadow: 0 3px #982739; }
+    .screen { position: relative; border: 3px solid #ffcf61; border-radius: 1rem; overflow: hidden; background: #070815; box-shadow: 0 12px 36px #08091988; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 4/3; }
+    a { color: inherit; text-underline-offset: .23em; }
+    button {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      border-radius: 3rem; border: 2px solid #fff1c9; padding: .78em 1.38em;
+      background: #b22337; color: #fff7db; font: bold clamp(.92rem, 2.6vw, 1.15rem) system-ui, sans-serif;
+      box-shadow: 0 4px 0 #661629, 0 6px 20px #15142699; cursor: pointer; white-space: nowrap;
+    }
+    button:hover { background: #d33041; }
+    button:focus-visible { outline: 4px solid white; outline-offset: 4px; }
+    footer { display: flex; justify-content: space-between; margin-top: 1rem; gap: .7rem; flex-wrap: wrap; }
+    footer span { color: #ffcd47; }
+    @media (max-width: 30rem) { footer { justify-content: center; } }
+    @media (orientation: landscape) and (max-height: 32rem) {
+      body { padding: 0; }
+      header, h1, footer { display: none; }
+      main { width: min(100%, 132svh); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>Holiday special &nbsp;★&nbsp; 1983</header>
+    <h1>Christmas at McGills</h1>
+    <div class="screen">
+      <video controls playsinline preload="none" poster="poster.jpg" width="1152" height="864"
+             aria-label="Captain Clue and the Ideas: Christmas at McGills">
+        <source src="christmas.mp4" type="video/mp4">
+        <a href="christmas.mp4">Watch the MP4</a>
+      </video>
+      <button hidden type="button" aria-label="Play Christmas at McGills with sound">▶ &nbsp;Play &nbsp;·&nbsp; 0:36</button>
+    </div>
+    <footer><span>Tim &nbsp;·&nbsp; Jim &nbsp;·&nbsp; Rich &nbsp;·&nbsp; Rob</span><a href="christmas.mp4" download>Download MP4</a></footer>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    const play = document.querySelector('button');
+    function showPlayer() {
+      play.hidden = true;
+      video.controls = true;
+    }
+    video.controls = false;
+    play.hidden = false;
+    function start() {
+      showPlayer();
+      video.focus();
+      video.play().catch(() => location.assign('christmas.mp4'));
+    }
+    play.addEventListener('click', start);
+    video.addEventListener('click', () => {
+      if (!video.controls) start();
+    });
+    video.addEventListener('play', showPlayer);
+    video.addEventListener('ended', () => {
+      play.textContent = '▶  Replay';
+      play.hidden = false;
+    });
+  </script>
+</body>
+</html>
